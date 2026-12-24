@@ -5,7 +5,7 @@
     python transcribe.py meeting.mp3
     python transcribe.py a.wav b.m4a --speakers 2 --format all
 
-长音频按 --chunk-min（默认 15 分钟）分段处理，每段完成后立即更新输出文件；
+默认整段处理。加 --chunk-min 15 可按 15 分钟分段，每段完成后立即更新输出文件；
 中途出错时重新运行同一命令，会跳过已完成的段继续处理。
 """
 
@@ -34,7 +34,7 @@ def parse_args(argv=None):
     p.add_argument("-o", "--out-dir", help="输出目录（默认与音频同目录）")
     p.add_argument("--threads", type=int, default=os.cpu_count() or 4, help="CPU 线程数（默认全部核心）")
     p.add_argument("--no-merge", action="store_true", help="不合并同一说话人的连续句子")
-    p.add_argument("--chunk-min", type=float, default=15, help="分段长度（分钟，默认 15；0 表示不分段）")
+    p.add_argument("--chunk-min", type=float, default=0, help="分段长度（分钟），如 15；默认 0 表示整段处理")
     p.add_argument("--spk-threshold", type=float, default=0.5,
                    help="跨段对齐说话人的声纹相似度阈值（默认 0.5；同一人被拆成多个时调低，不同人被合并时调高）")
     p.add_argument("--hub", choices=("ms", "hf"), default="ms", help="模型下载源：ms=ModelScope（默认，国内快），hf=HuggingFace")
