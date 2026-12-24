@@ -1,6 +1,8 @@
 # 先安装 CPU 版 PyTorch（体积小，不带 CUDA）：
-#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+#   pip install "torch<2.16" torchaudio --index-url https://download.pytorch.org/whl/cpu
 # 再安装本文件：
 #   pip install -r requirements.txt
+# torch 2.16 删除了 torch.jit.script，FunASR 的 Paraformer 依赖它
+torch<2.16
 funasr>=1.4.29
 modelscope
