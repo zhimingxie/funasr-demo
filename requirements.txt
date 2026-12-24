@@ -4,5 +4,6 @@
 #   pip install -r requirements.txt
 # torch 2.16 删除了 torch.jit.script，FunASR 的 Paraformer 依赖它
 torch<2.16
-funasr>=1.4.29
+# 1.4.30 修复了长录音自动估计人数时 UMAP 报错（Cannot interpret 'torch.float32'）
+funasr>=1.4.30
 modelscope

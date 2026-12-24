@@ -53,4 +53,4 @@ python transcribe.py a.wav b.m4a --hotword "张三 李四 达摩院"
 - PyTorch 必须低于 2.16。2.16 删除了 `torch.jit.script`，会导致报错 `model 'SeacoParaformer' is not registered`。
 - “说话人1/2”是匿名编号，只在单个文件内有效，不同文件之间不对应。
 - 一句话只会分给一个说话人。两人抢话、声音重叠的地方容易分错。
-- 录音很短（有效语音少于约 15 秒）时，`-n` 可能不生效，这时所有内容会被标成同一个人。修复已经合并到 FunASR 源码（[PR #4079](https://github.com/modelscope/FunASR/pull/4079)），但 1.4.29 版本还没有包含。急需的话可以从源码安装：`pip install git+https://github.com/modelscope/FunASR.git`。
+- FunASR 需要 1.4.30 及以上版本。旧版本处理长录音且不指定 `-n` 时，会报错 `Cannot interpret 'torch.float32' as a data type`。
